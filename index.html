@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TripSplit | Group Travel Expense Assistant</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">TS</span><div><strong>TripSplit</strong><small>Group Travel Expense Assistant</small></div></div>
+    <button id="resetBtn" class="btn btn-ghost">Reset demo</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">TRAVEL TOGETHER. SETTLE FAIRLY.</p>
+        <h1>Every trip expense,<br><span>sorted fairly.</span></h1>
+        <p class="hero-copy">Track shared costs, see who owes whom, and make the group settlement simple.</p>
+      </div>
+      <div class="hero-total"><span>Total trip spending</span><strong id="totalSpend">₹0.00</strong><small>Across all recorded expenses</small></div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="summary-card"><span class="summary-icon">👥</span><div><small>Group members</small><strong id="memberCount">0</strong></div></article>
+      <article class="summary-card"><span class="summary-icon">🧾</span><div><small>Expenses</small><strong id="expenseCount">0</strong></div></article>
+      <article class="summary-card"><span class="summary-icon">⚖️</span><div><small>Average per person</small><strong id="averageSpend">₹0.00</strong></div></article>
+    </section>
+
+    <section class="main-grid">
+      <div class="left-column">
+        <article class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">YOUR TRAVEL CREW</p><h2>Group members</h2></div><span class="pill" id="memberPill">0 people</span></div>
+          <form id="memberForm" class="inline-form">
+            <input id="memberName" type="text" placeholder="Enter member name" maxlength="32" required>
+            <button class="btn btn-primary" type="submit">Add member</button>
+          </form>
+          <div id="memberList" class="member-list empty-state">Add people to start tracking your trip.</div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">ADD A SHARED COST</p><h2>New expense</h2></div><span class="panel-emoji">✍️</span></div>
+          <form id="expenseForm">
+            <label>What was it for?<input id="expenseTitle" type="text" placeholder="e.g. Hotel, dinner, cab" maxlength="60" required></label>
+            <div class="form-row">
+              <label>Amount (₹)<input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="2500" required></label>
+              <label>Category<select id="expenseCategory"><option>Transport</option><option>Stay</option><option>Food</option><option>Activities</option><option>Shopping</option><option>Other</option></select></label>
+            </div>
+            <label>Paid by<select id="paidBy" required><option value="">Add a group member first</option></select></label>
+            <fieldset><legend>Split between</legend><div class="split-actions"><button type="button" id="selectAll" class="text-btn">Select all</button><button type="button" id="clearAll" class="text-btn">Clear</button></div><div id="splitMembers" class="split-members"><span class="muted">Add members to choose who shares this expense.</span></div></fieldset>
+            <button class="btn btn-primary btn-wide" type="submit">＋ Add expense</button>
+            <p id="formMessage" class="form-message" aria-live="polite"></p>
+          </form>
+        </article>
+      </div>
+
+      <div class="right-column">
+        <article class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">LIVE OVERVIEW</p><h2>Who owes whom?</h2></div><span class="panel-emoji">💸</span></div>
+          <p class="section-hint">Suggested transfers that settle everyone's balance with as few payments as possible.</p>
+          <div id="settlementList" class="settlement-list empty-state">Add members and expenses to calculate settlements.</div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">TRIP ACTIVITY</p><h2>Expense history</h2></div><button id="exportBtn" class="btn btn-small btn-outline">Export CSV</button></div>
+          <div id="expenseList" class="expense-list empty-state">Your expenses will appear here.</div>
+        </article>
+      </div>
+    </section>
+    <footer>TripSplit · Your data stays in this browser on this device.</footer>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
